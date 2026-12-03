@@ -1,0 +1,105 @@
+/* Etapa 2 - design rudimentar
+   Cerintele individuale (schema cromatica, layout, tabel, taburi, link top)
+   se completeaza dupa ce apar pe irinaciocan.ro. */
+
+:root {
+    /* schema cromatica (de inlocuit cu cea primita individual) */
+    --culoare-principala: #225e3c;
+    --culoare-secundara: #8fb996;
+    --culoare-accent: #e07a2f;
+    --culoare-fundal: #f4f1ea;
+    --culoare-zona: #ffffff;
+    --culoare-text: #1f2a24;
+
+    /* spatieri */
+    --spatiere-pagina: 8%;
+    --spatiu-grid: 1.5rem;
+    --padding-zona: 1rem 1.5rem;
+    --raza: 12px;
+}
+
+html {
+    font-size: 16px;
+}
+
+body {
+    margin: 0;
+    padding-left: var(--spatiere-pagina);
+    padding-right: var(--spatiere-pagina);
+    font-family: "Nunito Sans", Arial, sans-serif;
+    color: var(--culoare-text);
+    background-color: var(--culoare-fundal);
+}
+
+/* izolare vizuala zone: background diferit, border, colturi rotunjite, box-shadow */
+header, footer {
+    background-color: var(--culoare-principala);
+    color: var(--culoare-fundal);
+    padding: var(--padding-zona);
+    border-radius: 0 0 var(--raza) var(--raza);
+}
+
+footer {
+    border-radius: var(--raza) var(--raza) 0 0;
+    margin-top: var(--spatiu-grid);
+}
+
+header a, footer a {
+    color: var(--culoare-fundal);
+}
+
+main {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--spatiu-grid);
+    margin-top: var(--spatiu-grid);
+}
+
+main > section {
+    background-color: var(--culoare-zona);
+    border: 2px solid var(--culoare-secundara);
+    border-radius: var(--raza);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+    padding: var(--padding-zona);
+}
+
+#bun-venit, #trasee-populare {
+    grid-column: 1 / -1;
+}
+
+/* elemente media: latime in procente, cu minim si maxim */
+img, iframe {
+    width: 100%;
+    min-width: 200px;
+    max-width: 800px;
+    height: auto;
+}
+
+iframe {
+    aspect-ratio: 16 / 9;
+}
+
+/* ecran mediu */
+@media screen and (max-width: 1000px) {
+    :root {
+        --spatiere-pagina: 4%;
+        --spatiu-grid: 1rem;
+    }
+    img, iframe {
+        max-width: 600px;
+    }
+}
+
+/* ecran mic */
+@media screen and (max-width: 600px) {
+    :root {
+        --spatiere-pagina: 0.5rem;
+        --spatiu-grid: 0.5rem;
+    }
+    main {
+        grid-template-columns: 1fr;
+    }
+    img, iframe {
+        min-width: 150px;
+    }
+}
